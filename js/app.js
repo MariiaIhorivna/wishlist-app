@@ -3,8 +3,7 @@
 // можливість вибору додаткових інструментів та має
 // велику екосистему готових рішень.
 
-const API_JSONPlaceholder =
-  'https://jsonplaceholder.typicode.com/todos?userId=2';
+const API_URL = '/api/wishes';
 
 // Відкриває базу даних або створює її, якщо вона ще не існує
 function openDB() {
@@ -238,7 +237,7 @@ function App() {
 
         await refreshWishList();
 
-        const response = await fetch(API_JSONPlaceholder);
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
           throw new Error(
@@ -250,21 +249,11 @@ function App() {
 
         const currentItems = await getAllItems();
 
-        const newWishes = data
-          .filter(
-            (wish) =>
-              !deletedWishIdsRef.current.includes(wish.id) &&
-              !currentItems.some((item) => item.id === wish.id),
-          )
-          .map((wish) => ({
-            id: wish.id,
-            title: wish.title,
-            completed: wish.completed,
-            price: Math.floor(Math.random() * 10000),
-            savedAmount: 0,
-            url: '-',
-            priority: 'low',
-          }));
+        const newWishes = data.filter(
+          (wish) =>
+            !deletedWishIdsRef.current.includes(wish.id) &&
+            !currentItems.some((item) => item.id === wish.id),
+        );
 
         for (const wish of newWishes) {
           await addItem(wish);

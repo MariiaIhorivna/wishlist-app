@@ -10,3 +10,7 @@ Thumbs.db
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Node.js dependencies
+server/node_modules/
+

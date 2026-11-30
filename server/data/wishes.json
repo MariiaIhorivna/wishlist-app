@@ -1,0 +1,56 @@
+[
+  {
+    "id": 4,
+    "title": "Навушники",
+    "price": 2500,
+    "savedAmount": 500,
+    "url": "https://example.com/headphones",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": 5,
+    "title": "Рюкзак",
+    "price": 1800,
+    "savedAmount": 300,
+    "url": "https://example.com/backpack",
+    "priority": "medium",
+    "completed": false
+  },
+  {
+    "id": 6,
+    "title": "Настільна лампа",
+    "price": 900,
+    "savedAmount": 0,
+    "url": "-",
+    "priority": "low",
+    "completed": false
+  },
+  {
+    "id": 7,
+    "title": "Клавіатура",
+    "price": 3200,
+    "savedAmount": 1200,
+    "url": "https://example.com/keyboard",
+    "priority": "high",
+    "completed": false
+  },
+  {
+    "id": 8,
+    "title": "Книга",
+    "price": 650,
+    "savedAmount": 650,
+    "url": "-",
+    "priority": "medium",
+    "completed": true
+  },
+  {
+    "id": 9,
+    "title": "Пляшка для води",
+    "price": 400,
+    "savedAmount": 100,
+    "url": "https://example.com/bottle",
+    "priority": "low",
+    "completed": false
+  }
+]
