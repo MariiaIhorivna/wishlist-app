@@ -469,7 +469,7 @@ function App() {
         <p>Ціна: {wish.price} грн</p>
         <p>
           Посилання:{' '}
-          {wish.url !== '-' ? (
+          {wish.url !== '-' && isSafeUrl(wish.url) ? (
             <a href={wish.url} target="_blank" rel="noopener noreferrer">
               Переглянути товар
             </a>
@@ -748,7 +748,7 @@ function WishItem({
       >
         Поповнити
       </button>
-      {url !== '-' ? (
+      {url !== '-' && isSafeUrl(url) ? (
         <p className="regular-text">
           <a href={url} target="_blank" rel="noopener noreferrer">
             Переглянути товар
@@ -776,6 +776,16 @@ function WishItem({
 
 const root = ReactDOM.createRoot(document.getElementById('app-root'));
 root.render(<App />);
+
+// Перевіряє, чи безпечна схема посилання
+function isSafeUrl(url) {
+  try {
+    const parsedUrl = new URL(url);
+    return ['http:', 'https:'].includes(parsedUrl.protocol);
+  } catch {
+    return false;
+  }
+}
 
 function loadFromLocalStorage() {
   try {
